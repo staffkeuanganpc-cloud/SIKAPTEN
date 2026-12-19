@@ -5,27 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>SIKAPTEN</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #0f172a;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-  </style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f8fafc; /* Ubah dari gelap ke putih bersih */
+    font-family: sans-serif;
+  }
+  .loading-bg {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #0f766e;
+    z-index: 1;
+  }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #0f766e;
+    border-radius: 50%;
+    animation: putar 0.8s linear infinite;
+    margin-bottom: 12px;
+  }
+  @keyframes putar {
+    to { transform: rotate(360deg); }
+  }
+  iframe {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+</style>
 </head>
 <body>
   <iframe 
     src="https://script.google.com/macros/s/AKfycbxxxRdPDnCSYMUNuI9YFiZI85U6-P_BthYxC_NKMgPhawi4iPLWcu1X0nv6pRlEvQED_g/exec" 
     allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
     allowfullscreen>
+
+    <body>
+  <div class="loading-bg">
+    <div class="spinner"></div>
+    <div>Memuat aplikasi...</div>
+  </div>
+  <iframe src="URL_EXEC_ANDA_DI_SINI"></iframe>
+</body>
   </iframe>
 </body>
 </html>
